@@ -888,7 +888,7 @@ function render(slides) {
       <li><a href="../index.html#about">About</a></li>
       <li><a href="../field-notes.html" class="active">Field Notes</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
-      <li><a href="../portal.html">Client Portal</a></li>
+      <li><a href="https://learn.paramis.ai" class="portal">Client Portal</a></li>
     </ul>
   </nav>
 
@@ -1119,6 +1119,7 @@ ${glossary.map(([term, definition]) => `          <dt>${escapeHtml(term)}</dt>\n
       });
     });
   </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7cf37ba430904a4f87adbda7f66eb51c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;

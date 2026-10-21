@@ -231,7 +231,7 @@
     <li><a href="field-notes.html">Field Notes</a></li>
     <li><a href="safety-guide/">Safety</a></li>
     <li><a href="index.html#contact">Contact</a></li>
-    <li><a href="portal.html" class="portal">Client Portal</a></li>
+    <li><a href="https://learn.paramis.ai" class="portal">Client Portal</a></li>
   </ul>
 </nav>
 
@@ -240,36 +240,15 @@
   <div class="portal-card">
     <img class="portal-mark" src="peregrine-logo.png" alt="">
 
-    <!-- Login form -->
-    <div id="login-form">
-      <h2 class="portal-heading">Client Portal</h2>
-      <p class="portal-subtitle">Secure access for active clients</p>
-
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
-      </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter your password">
-      </div>
-      <button class="sign-in-btn" id="sign-in-btn">Sign In</button>
-      <div class="portal-links">
-        <a href="#">Forgot password?</a>
-        <a href="index.html#contact">Request access</a>
-      </div>
+    <!-- Points clients to the class site; sign-in happens there (Cloudflare Access, emailed one-time code) -->
+    <h2 class="portal-heading">Client Portal</h2>
+    <p class="portal-subtitle">Class materials and recordings for Paramis clients</p>
+    <div class="access-message visible">
+      <p>Sign in at learn.paramis.ai with your work email. You'll get a one-time code by email, so there's no password to set or remember.</p>
     </div>
-
-    <!-- Access message (replaces form after sign in) -->
-    <div class="access-message" id="access-message">
-      <svg class="lock-icon" viewBox="0 0 24 24">
-        <rect x="3" y="11" width="18" height="11" rx="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-        <circle cx="12" cy="16" r="1"/>
-      </svg>
-      <h3>Access Restricted</h3>
-      <p>Portal access is provisioned for active clients. To request credentials, please contact us.</p>
-      <a href="index.html#contact" class="request-btn">Request Access <span>&rarr;</span></a>
+    <a href="https://learn.paramis.ai" class="sign-in-btn" style="display:block;text-align:center;text-decoration:none">Go to class materials</a>
+    <div class="portal-links">
+      <a href="index.html#contact">Not on the class list? Contact us</a>
     </div>
   </div>
 </div>
@@ -297,32 +276,7 @@
     });
   });
 
-  // Sign in behavior (no real auth: portal is provisioned per client)
-  var signInBtn = document.getElementById('sign-in-btn');
-  var loginForm = document.getElementById('login-form');
-  var accessMessage = document.getElementById('access-message');
-
-  signInBtn.addEventListener('click', function () {
-    signInBtn.textContent = 'Authenticating...';
-    signInBtn.disabled = true;
-
-    setTimeout(function () {
-      loginForm.style.transition = 'opacity 0.35s ease';
-      loginForm.style.opacity = '0';
-
-      setTimeout(function () {
-        loginForm.style.display = 'none';
-        accessMessage.classList.add('visible');
-      }, 350);
-    }, 1500);
-  });
-
-  // Allow Enter key to trigger sign in
-  document.querySelectorAll('#login-form input').forEach(function (input) {
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') signInBtn.click();
-    });
-  });
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7cf37ba430904a4f87adbda7f66eb51c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
